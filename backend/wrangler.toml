@@ -1,0 +1,14 @@
+name = "finanzas-monitor"
+main = "src/worker.js"
+compatibility_date = "2026-12-25"
+
+[triggers]
+crons = ["*/30 13-21 * * 1-5"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "finanzas-monitor"
+database_id = "REEMPLAZAR_CON_DATABASE_ID"
+
+[vars]
+ALLOWED_ORIGIN = "https://mark85-coder.github.io"
