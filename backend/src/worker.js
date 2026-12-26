@@ -14,6 +14,13 @@ const json = (data, status = 200, origin = null) => new Response(JSON.stringify(
   }
 });
 
+async function databaseStatus(env) {
+  const result = await env.DB.prepare(
+    "SELECT COUNT(*) AS table_count FROM sqlite_master WHERE type = 'table' AND name IN ('assets','quotes','portfolio_snapshots','alert_rules','notification_subscriptions','notification_log')"
+  ).first();
+  return Number(result?.table_count) === 6 ? "connected" : "check_required";
+}
+
 export default {
   async fetch(request, env) {
     const requestOrigin = request.headers.get("Origin");
@@ -29,18 +36,15 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === "/health" && request.method === "GET") {
       try {
-        const result = await env.DB.prepare(
-          "SELECT COUNT(*) AS table_count FROM sqlite_master WHERE type = 'table' AND name IN ('assets','quotes','portfolio_snapshots','alert_rules','notification_subscriptions','notification_log')"
-        ).first();
-        const databaseConnected = Number(result?.table_count) === 6;
+        const database = await databaseStatus(env);
         return json({
           service: "Finanzas Monitor",
           status: "scaffold",
-          database: databaseConnected ? "connected" : "check_required",
+          database,
           marketData: "not_configured",
           notifications: "not_configured"
-        }, databaseConnected ? 200 : 503, allowedOrigin);
-      } catch (error) {
+        }, database === "connected" ? 200 : 503, allowedOrigin);
+      } catch {
         return json({
           service: "Finanzas Monitor",
           status: "scaffold",
@@ -51,22 +55,32 @@ export default {
       }
     }
 
-    // Personal endpoints remain closed until a proper user-authentication flow is implemented.
+    // Private endpoints require a high-entropy secret configured in Worker Secrets.
     if (!env.APP_TOKEN || request.headers.get("Authorization") !== `Bearer ${env.APP_TOKEN}`) {
       return json({ error: "No autorizado" }, 401, allowedOrigin);
     }
 
+    if (url.pathname === "/api/session/check" && request.method === "GET") {
+      try {
+        return json({
+          authenticated: true,
+          database: await databaseStatus(env)
+        }, 200, allowedOrigin);
+      } catch {
+        return json({ authenticated: true, database: "unavailable" }, 503, allowedOrigin);
+      }
+    }
+
     if (url.pathname === "/api/portfolio/snapshots" && request.method === "GET") {
-      const owner = "primary";
       const result = await env.DB.prepare(
         "SELECT total_cash, savings, investments, liabilities, captured_at FROM portfolio_snapshots WHERE owner_id = ? ORDER BY captured_at DESC LIMIT 90"
-      ).bind(owner).all();
+      ).bind("primary").all();
       return json({ data: result.results || [] }, 200, allowedOrigin);
     }
 
     if (url.pathname === "/api/quotes" && request.method === "GET") {
       const symbol = url.searchParams.get("symbol");
-      if (!symbol) return json({ error: "Falta symbol" }, 400, allowedOrigin);
+      if (!symbol || symbol.length > 32) return json({ error: "Símbolo inválido" }, 400, allowedOrigin);
       const result = await env.DB.prepare(
         "SELECT symbol, market, price, currency, source, quote_time, fetched_at, status FROM quotes WHERE symbol = ? ORDER BY fetched_at DESC LIMIT 1"
       ).bind(symbol).first();
@@ -78,7 +92,6 @@ export default {
 
   async scheduled(event, env, ctx) {
     // No polling until a licensed market-data provider and its secret are configured.
-    // Never invent or label stale prices as real-time.
     ctx.waitUntil(Promise.resolve());
   }
 };
