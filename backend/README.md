@@ -1,26 +1,38 @@
-# Finanzas Monitor — backend scaffold
+# Finanzas — backend
 
-Este directorio prepara el backend sin cambiar el funcionamiento actual de GitHub Pages.
+Backend privado de la PWA Finanzas.
 
-## Servicios previstos
+## Componentes
 - Cloudflare Worker: API privada.
 - Cloudflare D1: activos, cotizaciones, snapshots y reglas.
-- Cron: comprobación periódica de mercado en horario de sesión.
-- Web Push (VAPID) y Resend: pendientes de configuración.
+- GitHub Pages: interfaz web estática.
 
-## Estado
-Este es un andamiaje inicial, no un servicio desplegado. El endpoint /health identifica el servicio como scaffold. No se consultan cotizaciones ni se envían notificaciones todavía.
+## Estado actual
+- El Worker puede verificar la conexión con D1 mediante `/health`.
+- `/api/session/check` exige el secreto `APP_TOKEN`.
+- Los endpoints personales requieren autorización Bearer.
+- No se consultan cotizaciones ni se envían notificaciones todavía.
+- No conectar credenciales bancarias ni de brokers.
 
-## Configuración posterior
-1. Crear Worker y base D1 en la cuenta Cloudflare.
-2. Reemplazar database_id en wrangler.toml y ejecutar wrangler d1 execute finanzas-monitor --file=backend/schema.sql.
-3. Configurar APP_TOKEN como secret; nunca incluirlo en el frontend.
-4. Configurar claves del proveedor de datos, VAPID y Resend como secrets.
-5. Configurar correo destinatario desde una pantalla de ajustes y verificar su titularidad.
-6. Desplegar el Worker y probar /health antes de conectar la PWA.
+## Despliegue
+El Worker se despliega desde la carpeta `backend`, que contiene `wrangler.toml` y `src/worker.js`. El binding D1 usa el nombre `finance-monitor` y el ID de la base creada en Cloudflare.
 
-## Seguridad
-El token de ejemplo debe ser sustituido por autenticación individual antes de almacenar datos personales. El origen permitido se limita a GitHub Pages. No almacenar credenciales bancarias ni de brokers.
+## Configurar acceso privado
+1. En la pestaña **Conexión** de la PWA, genera una clave aleatoria y cópiala.
+2. En Cloudflare, abre el Worker **finanzas-monitor**.
+3. Ve a **Settings → Variables and Secrets**.
+4. Añade un secreto de tipo texto con nombre exacto `APP_TOKEN`.
+5. Pega la clave generada y guarda. Cloudflare actualizará el Worker.
+6. Regresa a la PWA, pega la misma clave si hace falta y pulsa **Probar conexión**.
 
-## Datos de mercado
-No se ha seleccionado un proveedor definitivo. Verificar cobertura de XBOG, símbolos, retrasos, límites y licencias de visualización/redistribución antes de activar consultas.
+La clave tiene 256 bits de entropía. La interfaz la mantiene en `sessionStorage`, no en el respaldo financiero ni en el repositorio. No la compartas. Si se reemplaza el secreto en Cloudflare, genera y registra la nueva clave en la PWA.
+
+## Seguridad y límites
+- `APP_TOKEN` debe existir únicamente como secreto de Cloudflare; nunca se incluye en GitHub ni en el código cliente.
+- El token actual es una credencial de acceso de uso personal compartida entre la interfaz y el Worker, no un sistema multiusuario con cuentas individuales.
+- La aplicación solo autoriza el origen GitHub Pages configurado en `ALLOWED_ORIGIN`.
+- El endpoint `/health` es público y solo expone estado técnico; los endpoints personales exigen Bearer.
+- Para una futura versión multiusuario se debe migrar a autenticación individual, sesiones revocables y aislamiento por usuario.
+
+## Datos de mercado y notificaciones
+No hay proveedor seleccionado. Antes de activar consultas, verificar cobertura de XBOG, símbolos, retrasos, límites y licencia de visualización/redistribución. Web Push y correo requieren configuración adicional. El cron no consulta precios hasta configurar un proveedor autorizado.
