@@ -1,10 +1,9 @@
 {
-  "name": "Mi Presupuesto",
-  "short_name": "Presupuesto",
+  "name": "Finanzas",
+  "short_name": "Finanzas",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f3f5f8",
   "theme_color": "#101827",
-  "description": "Control personal de compras, presupuesto y ahorro universitario.",
-  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
 }
