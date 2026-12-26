@@ -28,7 +28,7 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}.hidden{display:none!
 @media(max-width:430px){.amount{font-size:20px}.card{padding:13px}.form-grid{gap:8px}.actions button{padding:9px 10px}}@media(min-width:560px){.shell{padding-top:25px}.amount{font-size:27px}}
 </style></head><body><div class="shell">
 <header><div class="logo" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 25 25" fill="none"><path d="M4 18.5 12.5 5 21 18.5" stroke="#E8EEF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.3 18.5h10.4M9.5 14.8h6" stroke="#91A8C9" stroke-width="2.2" stroke-linecap="round"/></svg></div><div><div class="eyebrow">Control financiero personal</div><h1>Finanzas</h1><p>Ordena tu dinero. Decide con claridad.</p></div></header>
-<nav><button class="active" data-view="dashboard">Resumen</button><button data-view="purchases">Compras</button><button data-view="budgets">Presupuestos</button><button data-view="investments">Simuladores</button><button data-view="backup">Respaldo</button></nav>
+<nav><button class="active" data-view="dashboard">Resumen</button><button data-view="purchases">Compras</button><button data-view="budgets">Presupuestos</button><button data-view="investments">Simuladores</button><button data-view="backup">Respaldo</button><button data-view="connection">Conexión</button></nav>
 <section class="view active" id="dashboard"><div class="grid">
 <section class="card"><div class="label">Ahorro / patrimonio</div><div class="amount green" id="savings">$0</div><div class="sub">Monto reservado</div></section>
 <section class="card"><div class="label">Disponible para compras</div><div class="amount blue" id="shopping">$0</div><div class="sub">Presupuesto menos compras realizadas</div></section>
@@ -73,6 +73,16 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}.hidden{display:none!
 
 <section class="view" id="backup"><div class="section-head"><h2>Datos y respaldo</h2></div><section class="card"><p class="sub">La información se guarda localmente en este navegador. No se sincroniza automáticamente con otros dispositivos. Exporta respaldos periódicamente.</p>
 <div class="actions"><button class="primary" id="export" type="button">Exportar respaldo</button><label class="secondary" style="display:inline-flex;align-items:center;border-radius:12px;padding:10px 13px;cursor:pointer">Importar respaldo<input id="importFile" type="file" accept="application/json" class="hidden"></label></div><hr><button class="danger" id="reset" type="button">Restablecer todos los datos</button></section></section>
+
+<section class="view" id="connection"><div class="section-head"><h2>Conexión segura</h2></div>
+<section class="card"><div class="label">Estado de conexión</div><div class="amount" id="connectionStatus">Sin configurar</div><div class="sub" id="connectionDetail">La conexión privada aún no está configurada.</div><hr>
+<p class="sub">Genera una clave aleatoria para autorizar esta aplicación con tu backend. La clave se conserva únicamente en esta sesión del navegador y no se guarda en el respaldo de tus finanzas.</p>
+<div class="actions"><button class="secondary" id="generateToken" type="button">Generar clave segura</button><button class="ghost" id="copyToken" type="button">Copiar clave</button></div>
+<div><label for="apiToken">Clave privada de acceso</label><input id="apiToken" type="password" autocomplete="off" placeholder="Genera o pega tu clave"></div>
+<div class="actions"><button class="primary" id="saveToken" type="button">Guardar en esta sesión</button><button class="secondary" id="testConnection" type="button">Probar conexión</button><button class="danger" id="clearToken" type="button">Cerrar sesión</button></div>
+</section>
+<section class="card" style="margin-top:12px"><h3>Configuración necesaria en Cloudflare</h3><ol class="sub" style="padding-left:20px;line-height:1.7"><li>Genera una clave aquí y cópiala.</li><li>En Cloudflare, abre el Worker <strong>finanzas-monitor</strong>.</li><li>Entra a <strong>Settings → Variables and Secrets</strong>.</li><li>Añade un secreto de tipo texto llamado <strong>APP_TOKEN</strong> y pega la clave.</li><li>Guarda y vuelve aquí para probar la conexión.</li></ol><p class="note">No compartas la clave por chat, correo ni GitHub. No la pegues en archivos del repositorio. Si se pierde, genera otra y reemplaza el secreto en Cloudflare.</p></section>
+<p class="note">Esta clave protege el acceso de esta aplicación personal al backend. No es una contraseña bancaria ni permite operar con bancos o brokers.</p></section>
 </div><div id="toast" class="toast hidden" role="status"></div>
 <script>
 (()=>{
@@ -80,6 +90,18 @@ const KEY='miPresupuestoUniversidad_v1',initial={savings:1453000,shoppingInitial
 let data;try{const old=JSON.parse(localStorage.getItem(KEY));data=old?{...initial,...old,purchases:old.purchases||[],exceptions:old.exceptions||[]}:structuredClone(initial)}catch{data=structuredClone(initial)}
 const $=id=>document.getElementById(id),money=n=>new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0}).format(Number(n)||0),save=()=>localStorage.setItem(KEY,JSON.stringify(data));
 const toast=m=>{$('toast').textContent=m;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2400)};
+const API_BASE='https://app-finance.garciagomezsergioandres30.workers.dev';
+const TOKEN_KEY='finanzas_api_token_session';
+const getToken=()=>sessionStorage.getItem(TOKEN_KEY)||'';
+const setConnection=(title,detail,ok=false)=>{$('connectionStatus').textContent=title;$('connectionStatus').className='amount '+(ok?'green':'amber');$('connectionDetail').textContent=detail};
+$('apiToken').value=getToken();
+if(getToken())setConnection('Clave en esta sesión','Prueba la conexión para verificar que Cloudflare reconoce la clave.');
+$('generateToken').onclick=()=>{if(!crypto?.getRandomValues){toast('Este navegador no permite generar una clave segura.');return}const bytes=new Uint8Array(32);crypto.getRandomValues(bytes);const token=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');$('apiToken').value=token;sessionStorage.setItem(TOKEN_KEY,token);setConnection('Clave generada','Cópiala y configúrala como secreto APP_TOKEN en Cloudflare.');toast('Clave segura generada para esta sesión.')};
+$('copyToken').onclick=async()=>{const token=$('apiToken').value.trim();if(!token){toast('Primero genera o pega una clave.');return}try{await navigator.clipboard.writeText(token);toast('Clave copiada. No la compartas.')}catch{toast('No se pudo copiar. Selecciona el campo y cópiala manualmente.')}};
+$('saveToken').onclick=()=>{const token=$('apiToken').value.trim();if(!/^[a-f0-9]{64}$/i.test(token)){toast('La clave debe tener 64 caracteres hexadecimales.');return}sessionStorage.setItem(TOKEN_KEY,token);setConnection('Clave guardada en esta sesión','Ahora configura el mismo valor como secreto APP_TOKEN en Cloudflare.');toast('Clave guardada solo en esta sesión.')};
+$('testConnection').onclick=async()=>{const token=$('apiToken').value.trim();if(!token){toast('Genera o pega primero tu clave.');return}sessionStorage.setItem(TOKEN_KEY,token);setConnection('Comprobando…','Consultando el backend de Finanzas.');try{const response=await fetch(API_BASE+'/api/session/check',{headers:{Authorization:'Bearer '+token}});const result=await response.json();if(!response.ok)throw new Error(response.status===401?'Cloudflare no reconoce esta clave. Revisa el secreto APP_TOKEN.':(result.error||'No se pudo verificar la conexión.'));setConnection('Conexión privada activa',result.database==='connected'?'Clave válida y base de datos conectada.':'Clave válida; revisa el estado de la base de datos.',true);toast('Autenticación correcta.')}catch(error){setConnection('No se pudo conectar',error.message||'Revisa tu conexión a internet.');toast(error.message||'Error de conexión.')}};
+$('clearToken').onclick=()=>{sessionStorage.removeItem(TOKEN_KEY);$('apiToken').value='';setConnection('Sesión cerrada','La clave se eliminó de esta sesión del navegador.');toast('Sesión cerrada.')};
+
 const shoppingSpent=()=>data.purchases.filter(x=>x.status==='done').reduce((s,x)=>s+Number(x.price||0),0),emergencySpent=()=>data.exceptions.reduce((s,x)=>s+Number(x.price||0),0);
 function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
