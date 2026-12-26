@@ -1,166 +1,118 @@
 <!doctype html>
-<html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101827">
-  <meta name="description" content="Control personal de compras, presupuesto y ahorro universitario.">
-  <title>Mi Presupuesto</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <style>
-    :root{--bg:#f3f5f8;--card:#fff;--ink:#172033;--muted:#687386;--line:#e7ebf0;--green:#16865d;--blue:#2864c5;--amber:#b87917;--red:#bf4545;--navy:#101827}
-    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-    .shell{max-width:680px;margin:auto;padding:18px 16px 36px}
-    header{background:var(--navy);color:white;padding:24px 20px 22px;border-radius:22px;margin-bottom:16px}
-    .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#aab6c9;font-weight:700}
-    h1{font-size:27px;margin:7px 0 4px} header p{margin:0;color:#c4ccda;font-size:14px}
-    .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-    .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 3px 12px #18243a08}
-    .wide{grid-column:1/-1}
-    .label{font-size:12px;color:var(--muted);font-weight:650}
-    .amount{font-size:24px;font-weight:800;letter-spacing:-.04em;margin:6px 0 2px;font-variant-numeric:tabular-nums}
-    .sub{font-size:12px;color:var(--muted);line-height:1.4}
-    .green{color:var(--green)} .blue{color:var(--blue)} .amber{color:var(--amber)}
-    .bar{height:9px;border-radius:99px;background:#edf0f4;overflow:hidden;margin-top:10px}
-    .fill{height:100%;border-radius:99px;background:var(--green);width:0}
-    .section-head{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 10px}
-    h2{font-size:18px;margin:0} button{border:0;border-radius:12px;padding:11px 14px;font-weight:700;font-size:14px;cursor:pointer}
-    .primary{background:var(--navy);color:white}.secondary{background:#edf2fa;color:#244c89}.ghost{background:#f2f4f7;color:#4d596b}
-    .danger{background:#fff0f0;color:var(--red)}
-    .item{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}
-    .item:last-child{border-bottom:0}.item-main{flex:1;min-width:0}.item-title{font-weight:700;overflow-wrap:anywhere}.item-meta{font-size:12px;color:var(--muted);margin-top:3px}
-    .price{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
-    .pill{font-size:11px;padding:4px 8px;border-radius:99px;background:#f0f2f5;color:#566174;display:inline-block;margin-top:5px}
-    .pill.pending{background:#fff5df;color:#94600e}.pill.done{background:#e6f5ee;color:#14734e}
-    .empty{padding:20px;text-align:center;color:var(--muted);font-size:14px}
-    form{display:grid;gap:10px}label{font-size:12px;font-weight:700;color:#596477}input,select,textarea{width:100%;padding:13px;border:1px solid #dfe4eb;border-radius:12px;font:inherit;background:white;color:var(--ink);margin-top:5px}
-    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;gap:8px;flex-wrap:wrap}
-    .note{font-size:12px;color:var(--muted);line-height:1.5;margin:12px 2px}
-    .hidden{display:none!important}
-    .toast{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#172033;color:white;padding:12px 16px;border-radius:12px;font-size:13px;box-shadow:0 8px 25px #0003;z-index:5;max-width:90%;text-align:center}
-    @media(min-width:560px){.shell{padding-top:28px}.amount{font-size:28px}}
-  </style>
-</head>
-<body>
-<div class="shell">
-  <header>
-    <div class="eyebrow">Control personal · Universidad</div>
-    <h1>Mi Presupuesto</h1>
-    <p>Compra con intención. Ahorra con constancia.</p>
-  </header>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="description" content="Control personal de presupuesto, compras y simulaciones financieras.">
+<title>Finanzas</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f3f5f8;--card:#fff;--ink:#172033;--muted:#687386;--line:#e7ebf0;--green:#16865d;--blue:#2864c5;--amber:#b87917;--red:#bf4545;--navy:#101827}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.shell{max-width:720px;margin:auto;padding:16px 15px 36px}header{background:var(--navy);color:#fff;padding:21px 19px;border-radius:22px;margin-bottom:13px;display:flex;align-items:center;gap:13px}
+.logo{width:43px;height:43px;flex:0 0 43px;border:1px solid #526075;border-radius:14px;display:grid;place-items:center;background:#1a2638}
+.eyebrow{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#aab6c9;font-weight:700}h1{font-size:25px;margin:4px 0 3px}header p{margin:0;color:#c4ccda;font-size:13px}
+nav{display:flex;gap:7px;overflow-x:auto;padding:3px 0 12px;scrollbar-width:none}nav button{white-space:nowrap;background:#e9edf3;color:#46546a;padding:10px 13px}nav button.active{background:var(--navy);color:#fff}
+.view{display:none}.view.active{display:block}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:0 3px 12px #18243a08}.wide{grid-column:1/-1}
+.label{font-size:12px;color:var(--muted);font-weight:650}.amount{font-size:23px;font-weight:800;letter-spacing:-.04em;margin:6px 0 2px;font-variant-numeric:tabular-nums}.sub{font-size:12px;color:var(--muted);line-height:1.45}
+.green{color:var(--green)}.blue{color:var(--blue)}.amber{color:var(--amber)}.bar{height:9px;border-radius:99px;background:#edf0f4;overflow:hidden;margin-top:10px}.fill{height:100%;border-radius:99px;background:var(--green);width:0}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:20px 2px 9px}h2{font-size:18px;margin:0}h3{font-size:15px;margin:0 0 10px}
+button{border:0;border-radius:12px;padding:10px 13px;font-weight:700;font-size:13px;cursor:pointer}.primary{background:var(--navy);color:#fff}.secondary{background:#edf2fa;color:#244c89}.ghost{background:#f2f4f7;color:#4d596b}.danger{background:#fff0f0;color:var(--red)}
+.item{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}.item:last-child{border-bottom:0}.item-main{flex:1;min-width:0}.item-title{font-weight:700;overflow-wrap:anywhere}.item-meta{font-size:12px;color:var(--muted);margin-top:3px}
+.price{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}.pill{font-size:11px;padding:4px 8px;border-radius:99px;background:#f0f2f5;color:#566174;display:inline-block;margin-top:5px}.pill.pending{background:#fff5df;color:#94600e}.pill.done{background:#e6f5ee;color:#14734e}
+.empty{padding:20px;text-align:center;color:var(--muted);font-size:14px}form{display:grid;gap:10px}label{font-size:12px;font-weight:700;color:#596477}
+input,select{width:100%;padding:12px;border:1px solid #dfe4eb;border-radius:12px;font:inherit;background:#fff;color:var(--ink);margin-top:5px;min-width:0}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;gap:7px;flex-wrap:wrap}.note{font-size:12px;color:var(--muted);line-height:1.5;margin:12px 2px}
+.photo{width:68px;height:68px;object-fit:cover;border-radius:12px;background:#edf0f4;flex:0 0 68px}.preview{width:100%;max-height:190px;object-fit:contain;border:1px dashed #cbd3df;border-radius:12px;background:#f8fafc}
+.result{background:#f5f8fc;border:1px solid #e5ebf3;border-radius:14px;padding:13px;margin-top:12px}.result strong{font-size:18px}.result-row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:13px}.result-row span:last-child{text-align:right;font-weight:700}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}.hidden{display:none!important}
+.toast{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#172033;color:white;padding:12px 16px;border-radius:12px;font-size:13px;box-shadow:0 8px 25px #0003;z-index:5;max-width:90%;text-align:center}
+@media(max-width:430px){.amount{font-size:20px}.card{padding:13px}.form-grid{gap:8px}.actions button{padding:9px 10px}}@media(min-width:560px){.shell{padding-top:25px}.amount{font-size:27px}}
+</style></head><body><div class="shell">
+<header><div class="logo" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 25 25" fill="none"><path d="M4 18.5 12.5 5 21 18.5" stroke="#E8EEF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.3 18.5h10.4M9.5 14.8h6" stroke="#91A8C9" stroke-width="2.2" stroke-linecap="round"/></svg></div><div><div class="eyebrow">Control financiero personal</div><h1>Finanzas</h1><p>Ordena tu dinero. Decide con claridad.</p></div></header>
+<nav><button class="active" data-view="dashboard">Resumen</button><button data-view="purchases">Compras</button><button data-view="budgets">Presupuestos</button><button data-view="investments">Simuladores</button><button data-view="backup">Respaldo</button></nav>
+<section class="view active" id="dashboard"><div class="grid">
+<section class="card"><div class="label">Ahorro / patrimonio</div><div class="amount green" id="savings">$0</div><div class="sub">Monto reservado</div></section>
+<section class="card"><div class="label">Disponible para compras</div><div class="amount blue" id="shopping">$0</div><div class="sub">Presupuesto menos compras realizadas</div></section>
+<section class="card"><div class="label">Fondo excepcional</div><div class="amount amber" id="emergency">$0</div><div class="sub">Presupuesto menos gastos registrados</div></section>
+<section class="card"><div class="label">Gastado en compras</div><div class="amount" id="spent">$0</div><div class="sub">Compras marcadas como realizadas</div></section>
+<section class="card wide"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><div><div class="label">Uso del presupuesto de compras</div><div class="sub" id="progressText">0% utilizado</div></div><strong id="remaining">$0</strong></div><div class="bar"><div class="fill" id="progress"></div></div></section></div>
+<div class="section-head"><h2>Actividad reciente</h2></div><section class="card" id="recent"><div class="empty">Tus movimientos aparecerán aquí.</div></section>
+<p class="note">Los montos son configurables. Este tablero es un registro personal y no está conectado a tus cuentas bancarias.</p></section>
 
-  <div class="grid">
-    <section class="card">
-      <div class="label">Ahorro patrimonial reservado</div>
-      <div class="amount green" id="savings">$1.453.000</div>
-      <div class="sub">Separado del presupuesto de compras</div>
-    </section>
-    <section class="card">
-      <div class="label">Disponible para compras</div>
-      <div class="amount blue" id="shopping">$900.000</div>
-      <div class="sub">Ropa, maleta, útiles y necesidades</div>
-    </section>
-    <section class="card">
-      <div class="label">Fondo excepcional</div>
-      <div class="amount amber" id="emergency">$300.000</div>
-      <div class="sub">Dentro de los $1.200.000 disponibles</div>
-    </section>
-    <section class="card">
-      <div class="label">Gastado en compras</div>
-      <div class="amount" id="spent">$0</div>
-      <div class="sub">Compras marcadas como realizadas</div>
-    </section>
-    <section class="card wide">
-      <div style="display:flex;justify-content:space-between;gap:10px;align-items:center">
-        <div><div class="label">Uso del presupuesto de compras</div><div class="sub" id="progressText">0% utilizado</div></div>
-        <strong id="remaining">$900.000</strong>
-      </div>
-      <div class="bar"><div class="fill" id="progress"></div></div>
-    </section>
-  </div>
+<section class="view" id="purchases"><div class="section-head"><h2>Registrar una compra</h2></div><section class="card"><form id="purchaseForm">
+<div><label for="name">¿Qué quieres comprar?</label><input id="name" maxlength="70" placeholder="Ej. Maleta para la universidad" required></div>
+<div class="form-grid"><div><label for="price">Precio (COP)</label><input id="price" type="number" min="1" step="1" placeholder="180000" required></div><div><label for="category">Categoría</label><select id="category"><option>Ropa</option><option>Maleta y útiles</option><option>Universidad</option><option>Personal</option><option>Gasto excepcional</option><option>Otro</option></select></div></div>
+<div class="form-grid"><div><label for="priority">Prioridad</label><select id="priority"><option>Alta</option><option selected>Media</option><option>Baja</option></select></div><div><label for="status">Estado inicial</label><select id="status"><option value="pending">Por evaluar</option><option value="approved">Aprobada</option></select></div></div>
+<div><label for="url">Enlace del producto (opcional)</label><input id="url" type="url" placeholder="https://..."></div>
+<div><label for="photo">Imagen del producto (opcional)</label><input id="photo" type="file" accept="image/*"><img id="photoPreview" class="preview hidden" alt="Vista previa de la compra"></div>
+<button class="primary" type="submit">Agregar al registro</button></form></section>
+<div class="section-head"><h2>Mis compras</h2><button class="ghost" id="clearDone" type="button">Limpiar realizadas</button></div><section class="card" id="purchaseList"><div class="empty">Todavía no has agregado compras.</div></section>
+<div class="section-head"><h2>Gastos excepcionales</h2></div><section class="card"><div class="sub" style="margin-bottom:12px">Registra aquí gastos imprevistos. Se descuentan del fondo excepcional.</div>
+<form id="exceptionForm"><div><label for="exName">Motivo del gasto</label><input id="exName" maxlength="70" placeholder="Ej. Gasto imprevisto" required></div><div class="form-grid"><div><label for="exPrice">Valor (COP)</label><input id="exPrice" type="number" min="1" step="1" placeholder="25000" required></div><div style="display:flex;align-items:end"><button class="secondary" type="submit" style="width:100%">Registrar gasto</button></div></div></form><div id="exceptionList" style="margin-top:10px"></div></section></section>
 
-  <div class="section-head"><h2>Registrar una compra</h2></div>
-  <section class="card">
-    <form id="purchaseForm">
-      <div><label for="name">¿Qué quieres comprar?</label><input id="name" maxlength="70" placeholder="Ej. Maleta para la universidad" required></div>
-      <div class="form-grid">
-        <div><label for="price">Precio (COP)</label><input id="price" type="number" min="1" step="1" placeholder="180000" required></div>
-        <div><label for="category">Categoría</label><select id="category"><option>Ropa</option><option>Maleta y útiles</option><option>Universidad</option><option>Personal</option><option>Gasto excepcional</option><option>Otro</option></select></div>
-      </div>
-      <div class="form-grid">
-        <div><label for="priority">Prioridad</label><select id="priority"><option>Alta</option><option selected>Media</option><option>Baja</option></select></div>
-        <div><label for="status">Estado inicial</label><select id="status"><option value="pending">Por evaluar</option><option value="approved">Aprobada</option></select></div>
-      </div>
-      <div><label for="url">Enlace del producto (opcional)</label><input id="url" type="url" placeholder="https://..."></div>
-      <button class="primary" type="submit">Agregar al registro</button>
-    </form>
-  </section>
+<section class="view" id="budgets"><div class="section-head"><h2>Configurar presupuestos</h2></div><section class="card"><p class="sub" style="margin-top:0">Edita estos valores cuando cambien tus ingresos, objetivos o prioridades. Los movimientos ya registrados se conservan.</p>
+<form id="budgetForm"><div><label for="budgetSavings">Ahorro / patrimonio reservado (COP)</label><input id="budgetSavings" type="number" min="0" step="1" required></div>
+<div class="form-grid"><div><label for="budgetShopping">Presupuesto de compras (COP)</label><input id="budgetShopping" type="number" min="0" step="1" required></div><div><label for="budgetEmergency">Fondo excepcional (COP)</label><input id="budgetEmergency" type="number" min="0" step="1" required></div></div>
+<button class="primary" type="submit">Guardar presupuestos</button></form></section><div class="section-head"><h2>Distribución actual</h2></div><section class="card" id="budgetBreakdown"></section><p class="note">Cambiar un presupuesto no borra compras ni gastos anteriores. Si reduces un límite por debajo de lo ya gastado, el saldo disponible puede aparecer negativo.</p></section>
 
-  <div class="section-head"><h2>Mis compras</h2><button class="ghost" id="clearDone" type="button">Limpiar realizadas</button></div>
-  <section class="card" id="purchaseList"><div class="empty">Todavía no has agregado compras.</div></section>
+<section class="view" id="investments"><div class="section-head"><h2>Simuladores</h2></div><section class="card"><div class="sub">Herramientas educativas para explorar escenarios hipotéticos. No ejecutan operaciones, no consultan tasas ni precios en tiempo real y no constituyen recomendaciones.</div>
+<div class="section-head"><h3>Tipo de simulación</h3></div><div class="form-grid"><button type="button" class="secondary sim-tab active" data-sim="savingsSim">Ahorro con tasa EA</button><button type="button" class="ghost sim-tab" data-sim="sharesSim">Acciones</button></div>
+<div id="savingsSim" class="sim-panel"><hr><h3>Simular crecimiento de un ahorro</h3><form id="savingsSimForm">
+<div><label for="simAmount">Capital inicial (COP)</label><input id="simAmount" type="number" min="0" step="1" placeholder="1200000" required></div>
+<div class="form-grid"><div><label for="simRate">Tasa efectiva anual (%)</label><input id="simRate" type="number" min="0" max="100" step="0.01" placeholder="10.00" required></div><div><label for="simMonths">Plazo (meses)</label><input id="simMonths" type="number" min="1" max="600" step="1" placeholder="6" required></div></div>
+<button class="primary" type="submit">Calcular escenario</button></form><div id="savingsResult" class="result hidden" aria-live="polite"></div><p class="note">Estimación: capital × (1 + EA)^(meses/12). No incluye impuestos, retenciones, cambios de tasa ni condiciones particulares de un producto.</p></div>
+<div id="sharesSim" class="sim-panel hidden"><hr><h3>Simular una compra de acciones</h3><form id="sharesSimForm">
+<div><label for="shareName">Nombre o símbolo de la acción</label><input id="shareName" maxlength="40" placeholder="Ej. ECOPETROL" required></div>
+<div class="form-grid"><div><label for="shareQty">Cantidad de acciones</label><input id="shareQty" type="number" min="1" step="1" placeholder="8" required></div><div><label for="sharePrice">Precio por acción (COP)</label><input id="sharePrice" type="number" min="0" step="0.01" placeholder="2845" required></div></div>
+<div class="form-grid"><div><label for="buyFee">Comisión de compra (COP)</label><input id="buyFee" type="number" min="0" step="1" value="0" required></div><div><label for="futurePrice">Precio hipotético futuro (COP)</label><input id="futurePrice" type="number" min="0" step="0.01" placeholder="Igual al precio inicial"></div></div>
+<div><label for="hasDividend">¿Incluir dividendos en el escenario?</label><select id="hasDividend"><option value="no">No</option><option value="yes">Sí</option></select></div>
+<div id="dividendFields" class="hidden"><div class="form-grid"><div><label for="dividendPerShare">Dividendo hipotético por acción (COP)</label><input id="dividendPerShare" type="number" min="0" step="0.01" value="0"></div><div><label for="dividendPayments">Número de pagos</label><input id="dividendPayments" type="number" min="1" max="20" step="1" value="1"></div></div></div>
+<div><label for="sellFee">Comisión estimada de venta (COP)</label><input id="sellFee" type="number" min="0" step="1" value="0" required></div>
+<button class="primary" type="submit">Calcular escenario</button></form><div id="sharesResult" class="result hidden" aria-live="polite"></div>
+<p class="note">Supone compra y venta de todas las acciones al precio futuro ingresado. Los dividendos son hipotéticos, no garantizados. No contempla impuestos, retenciones ni otros cargos.</p></div></section>
+<p class="note">Las tasas, precios, dividendos y comisiones se ingresan manualmente. Los simuladores no se conectan con Nu, Trii ni bancos. Los productos financieros pueden tener requisitos de edad y condiciones de contratación.</p></section>
 
-  <div class="section-head"><h2>Gastos excepcionales</h2></div>
-  <section class="card">
-    <div class="sub" style="margin-bottom:12px">Registra aquí únicamente gastos imprevistos. Se descuentan del fondo excepcional, no del presupuesto de compras.</div>
-    <form id="exceptionForm">
-      <div><label for="exName">Motivo del gasto</label><input id="exName" maxlength="70" placeholder="Ej. Reposición de un elemento necesario" required></div>
-      <div class="form-grid">
-        <div><label for="exPrice">Valor (COP)</label><input id="exPrice" type="number" min="1" step="1" placeholder="25000" required></div>
-        <div style="display:flex;align-items:end"><button class="secondary" type="submit" style="width:100%">Registrar gasto</button></div>
-      </div>
-    </form>
-    <div id="exceptionList" style="margin-top:10px"></div>
-  </section>
-
-  <p class="note">Los datos se guardan localmente en este navegador. No se sincronizan automáticamente con otros dispositivos. Evita borrar los datos del navegador sin exportar o respaldar tu registro.</p>
-  <div class="actions"><button class="ghost" id="export" type="button">Exportar respaldo</button><button class="ghost" id="reset" type="button">Restablecer datos</button></div>
-</div>
-<div id="toast" class="toast hidden" role="status"></div>
+<section class="view" id="backup"><div class="section-head"><h2>Datos y respaldo</h2></div><section class="card"><p class="sub">La información se guarda localmente en este navegador. No se sincroniza automáticamente con otros dispositivos. Exporta respaldos periódicamente.</p>
+<div class="actions"><button class="primary" id="export" type="button">Exportar respaldo</button><label class="secondary" style="display:inline-flex;align-items:center;border-radius:12px;padding:10px 13px;cursor:pointer">Importar respaldo<input id="importFile" type="file" accept="application/json" class="hidden"></label></div><hr><button class="danger" id="reset" type="button">Restablecer todos los datos</button></section></section>
+</div><div id="toast" class="toast hidden" role="status"></div>
 <script>
-(() => {
- const KEY='miPresupuestoUniversidad_v1';
- const initial={savings:1453000,shoppingInitial:900000,emergencyInitial:300000,purchases:[],exceptions:[]};
- let data;
- try{data=JSON.parse(localStorage.getItem(KEY))||structuredClone(initial)}catch{data=structuredClone(initial)}
- const $=id=>document.getElementById(id);
- const money=n=>new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0}).format(n);
- const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
- const toast=msg=>{ $('toast').textContent=msg;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2300)};
- const shoppingSpent=()=>data.purchases.filter(x=>x.status==='done').reduce((s,x)=>s+x.price,0);
- const emergencySpent=()=>data.exceptions.reduce((s,x)=>s+x.price,0);
- function render(){
-  const spent=shoppingSpent(), remaining=data.shoppingInitial-spent, emergency=data.emergencyInitial-emergencySpent();
-  $('savings').textContent=money(data.savings);$('shopping').textContent=money(Math.max(0,remaining));$('emergency').textContent=money(Math.max(0,emergency));$('spent').textContent=money(spent);
-  $('remaining').textContent=money(remaining);$('progressText').textContent=(data.shoppingInitial?Math.round(spent/data.shoppingInitial*100):0)+'% utilizado';
-  $('progress').style.width=Math.min(100,Math.max(0,spent/data.shoppingInitial*100))+'%';
-  $('purchaseList').innerHTML='';
-  if(!data.purchases.length)$('purchaseList').innerHTML='<div class="empty">Todavía no has agregado compras.</div>';
-  data.purchases.forEach(p=>{
-   const el=document.createElement('div');el.className='item';
-   const statusLabel={pending:'Por evaluar',approved:'Aprobada',done:'Realizada'}[p.status];
-   el.innerHTML=`<div class="item-main"><div class="item-title"></div><div class="item-meta"></div><span class="pill ${p.status==='done'?'done':p.status==='pending'?'pending':''}">${statusLabel}</span></div><div class="price"></div><div class="actions"></div>`;
-   el.querySelector('.item-title').textContent=p.name;
-   el.querySelector('.item-meta').textContent=p.category+' · Prioridad '+p.priority+(p.url?' · enlace disponible':'');
-   el.querySelector('.price').textContent=money(p.price);
-   const actions=el.querySelector('.actions');
-   if(p.url){const a=document.createElement('button');a.className='ghost';a.textContent='Ver';a.onclick=()=>window.open(p.url,'_blank','noopener');actions.append(a)}
-   if(p.status!=='done'){const b=document.createElement('button');b.className='secondary';b.textContent=p.status==='pending'?'Aprobar':'Comprada';b.onclick=()=>{if(p.status==='pending'){p.status='approved';toast('Compra aprobada. Aún no se descontó.')}else{if(p.price>data.shoppingInitial-shoppingSpent()){toast('No alcanza el presupuesto de compras.');return}p.status='done';toast('Compra descontada del presupuesto.')}save();render()};actions.append(b)}
-   const del=document.createElement('button');del.className='danger';del.textContent='×';del.setAttribute('aria-label','Eliminar compra');del.onclick=()=>{if(confirm('¿Eliminar este registro?')){data.purchases=data.purchases.filter(x=>x.id!==p.id);save();render()}};actions.append(del);
-   $('purchaseList').append(el);
-  });
-  $('exceptionList').innerHTML='';
-  if(!data.exceptions.length)$('exceptionList').innerHTML='<div class="empty">No hay gastos excepcionales registrados.</div>';
-  data.exceptions.forEach(x=>{const el=document.createElement('div');el.className='item';el.innerHTML='<div class="item-main"><div class="item-title"></div><div class="item-meta"></div></div><div class="price"></div>';el.querySelector('.item-title').textContent=x.name;el.querySelector('.item-meta').textContent=x.date;el.querySelector('.price').textContent='−'+money(x.price);$('exceptionList').append(el)});
- }
- $('purchaseForm').addEventListener('submit',e=>{e.preventDefault();const p={id:Date.now(),name:$('name').value.trim(),price:Number($('price').value),category:$('category').value,priority:$('priority').value,status:$('status').value,url:$('url').value.trim()};if(!p.name||!Number.isFinite(p.price)||p.price<=0)return;data.purchases.unshift(p);save();e.target.reset();render();toast('Compra agregada al registro.')});
- $('exceptionForm').addEventListener('submit',e=>{e.preventDefault();const x={id:Date.now(),name:$('exName').value.trim(),price:Number($('exPrice').value),date:new Date().toLocaleDateString('es-CO')};if(!x.name||!Number.isFinite(x.price)||x.price<=0)return;if(x.price>data.emergencyInitial-emergencySpent()){toast('El fondo excepcional no alcanza.');return}data.exceptions.unshift(x);save();e.target.reset();render();toast('Gasto excepcional registrado.')});
- $('clearDone').onclick=()=>{if(confirm('¿Eliminar del historial todas las compras realizadas?')){data.purchases=data.purchases.filter(x=>x.status!=='done');save();render()}};
- $('export').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='respaldo-mi-presupuesto.json';a.click();URL.revokeObjectURL(a.href);toast('Respaldo preparado.')};
- $('reset').onclick=()=>{if(confirm('Esto borrará todos los registros guardados en este dispositivo. ¿Continuar?')){data=structuredClone(initial);save();render();toast('Presupuesto restablecido.')}};
- if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
- render();
+(()=>{
+const KEY='miPresupuestoUniversidad_v1',initial={savings:1453000,shoppingInitial:900000,emergencyInitial:300000,purchases:[],exceptions:[]};
+let data;try{const old=JSON.parse(localStorage.getItem(KEY));data=old?{...initial,...old,purchases:old.purchases||[],exceptions:old.exceptions||[]}:structuredClone(initial)}catch{data=structuredClone(initial)}
+const $=id=>document.getElementById(id),money=n=>new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0}).format(Number(n)||0),save=()=>localStorage.setItem(KEY,JSON.stringify(data));
+const toast=m=>{$('toast').textContent=m;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2400)};
+const shoppingSpent=()=>data.purchases.filter(x=>x.status==='done').reduce((s,x)=>s+Number(x.price||0),0),emergencySpent=()=>data.exceptions.reduce((s,x)=>s+Number(x.price||0),0);
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+function render(){
+const spent=shoppingSpent(),remaining=Number(data.shoppingInitial)-spent,emergency=Number(data.emergencyInitial)-emergencySpent();
+$('savings').textContent=money(data.savings);$('shopping').textContent=money(remaining);$('emergency').textContent=money(emergency);$('spent').textContent=money(spent);$('remaining').textContent=money(remaining);
+$('progressText').textContent=(data.shoppingInitial?Math.round(spent/data.shoppingInitial*100):0)+'% utilizado';$('progress').style.width=Math.min(100,Math.max(0,data.shoppingInitial?spent/data.shoppingInitial*100:0))+'%';
+$('budgetSavings').value=data.savings;$('budgetShopping').value=data.shoppingInitial;$('budgetEmergency').value=data.emergencyInitial;
+$('purchaseList').innerHTML='';if(!data.purchases.length)$('purchaseList').innerHTML='<div class="empty">Todavía no has agregado compras.</div>';
+data.purchases.forEach(p=>{const el=document.createElement('div');el.className='item';if(p.photo){const im=document.createElement('img');im.className='photo';im.src=p.photo;im.alt='Imagen de '+p.name;el.append(im)}
+const main=document.createElement('div');main.className='item-main';const title=document.createElement('div');title.className='item-title';title.textContent=p.name;const meta=document.createElement('div');meta.className='item-meta';meta.textContent=p.category+' · Prioridad '+p.priority+(p.url?' · enlace disponible':'');const pill=document.createElement('span');pill.className='pill '+(p.status==='done'?'done':p.status==='pending'?'pending':'');pill.textContent={pending:'Por evaluar',approved:'Aprobada',done:'Realizada'}[p.status]||'Por evaluar';main.append(title,meta,pill);el.append(main);
+const price=document.createElement('div');price.className='price';price.textContent=money(p.price);el.append(price);const actions=document.createElement('div');actions.className='actions';
+if(p.url){const a=document.createElement('button');a.className='ghost';a.textContent='Ver';a.onclick=()=>window.open(p.url,'_blank','noopener');actions.append(a)}
+if(p.status!=='done'){const b=document.createElement('button');b.className='secondary';b.textContent=p.status==='pending'?'Aprobar':'Comprada';b.onclick=()=>{if(p.status==='pending'){p.status='approved';toast('Compra aprobada. Aún no se descontó.')}else{if(p.price>Number(data.shoppingInitial)-shoppingSpent()){toast('No alcanza el presupuesto de compras.');return}p.status='done';toast('Compra descontada del presupuesto.')}save();render()};actions.append(b)}
+const del=document.createElement('button');del.className='danger';del.textContent='×';del.setAttribute('aria-label','Eliminar compra');del.onclick=()=>{if(confirm('¿Eliminar este registro?')){data.purchases=data.purchases.filter(x=>x.id!==p.id);save();render()}};actions.append(del);el.append(actions);$('purchaseList').append(el)});
+$('exceptionList').innerHTML='';if(!data.exceptions.length)$('exceptionList').innerHTML='<div class="empty">No hay gastos excepcionales registrados.</div>';
+data.exceptions.forEach(x=>{const el=document.createElement('div');el.className='item';const m=document.createElement('div');m.className='item-main';const t=document.createElement('div');t.className='item-title';t.textContent=x.name;const d=document.createElement('div');d.className='item-meta';d.textContent=x.date;m.append(t,d);const p=document.createElement('div');p.className='price';p.textContent='−'+money(x.price);el.append(m,p);$('exceptionList').append(el)});
+const recent=[...data.exceptions.map(x=>({name:x.name,price:x.price,date:x.date,type:'Gasto excepcional'})),...data.purchases.filter(x=>x.status==='done').map(x=>({name:x.name,price:x.price,date:'Compra realizada',type:'Compra'}))].slice(0,5);
+$('recent').innerHTML=recent.length?'':'<div class="empty">Tus movimientos aparecerán aquí.</div>';recent.forEach(x=>{const el=document.createElement('div');el.className='item';const m=document.createElement('div');m.className='item-main';const t=document.createElement('div');t.className='item-title';t.textContent=x.name;const d=document.createElement('div');d.className='item-meta';d.textContent=x.type+' · '+x.date;m.append(t,d);const p=document.createElement('div');p.className='price';p.textContent='−'+money(x.price);el.append(m,p);$('recent').append(el)});
+$('budgetBreakdown').innerHTML='';[['Ahorro / patrimonio',data.savings],['Compras',data.shoppingInitial],['Fondo excepcional',data.emergencyInitial]].forEach(([n,v])=>{const r=document.createElement('div');r.className='result-row';const a=document.createElement('span');a.textContent=n;const b=document.createElement('span');b.textContent=money(v);r.append(a,b);$('budgetBreakdown').append(r)});
+}
+let photoData='';$('photo').addEventListener('change',e=>{const f=e.target.files[0];photoData='';if(!f){$('photoPreview').classList.add('hidden');return}if(!f.type.startsWith('image/')){toast('Selecciona un archivo de imagen.');e.target.value='';return}if(f.size>8*1024*1024){toast('La imagen supera 8 MB.');e.target.value='';return}const reader=new FileReader();reader.onload=()=>{const im=new Image();im.onload=()=>{const scale=Math.min(1,720/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);c.getContext('2d').drawImage(im,0,0,c.width,c.height);photoData=c.toDataURL('image/jpeg',.72);$('photoPreview').src=photoData;$('photoPreview').classList.remove('hidden')};im.src=reader.result};reader.readAsDataURL(f)});
+$('purchaseForm').addEventListener('submit',e=>{e.preventDefault();const p={id:Date.now(),name:$('name').value.trim(),price:Number($('price').value),category:$('category').value,priority:$('priority').value,status:$('status').value,url:$('url').value.trim(),photo:photoData};if(!p.name||!Number.isFinite(p.price)||p.price<=0)return;data.purchases.unshift(p);try{save()}catch{data.purchases.shift();toast('No hay espacio local suficiente. Prueba con una imagen más pequeña.');return}e.target.reset();photoData='';$('photoPreview').classList.add('hidden');render();toast('Compra agregada al registro.')});
+$('exceptionForm').addEventListener('submit',e=>{e.preventDefault();const x={id:Date.now(),name:$('exName').value.trim(),price:Number($('exPrice').value),date:new Date().toLocaleDateString('es-CO')};if(!x.name||!Number.isFinite(x.price)||x.price<=0)return;if(x.price>Number(data.emergencyInitial)-emergencySpent()){toast('El fondo excepcional no alcanza.');return}data.exceptions.unshift(x);save();e.target.reset();render();toast('Gasto excepcional registrado.')});
+$('budgetForm').addEventListener('submit',e=>{e.preventDefault();const s=Number($('budgetSavings').value),b=Number($('budgetShopping').value),x=Number($('budgetEmergency').value);if([s,b,x].some(v=>!Number.isFinite(v)||v<0)){toast('Revisa los valores ingresados.');return}data.savings=s;data.shoppingInitial=b;data.emergencyInitial=x;save();render();toast('Presupuestos actualizados.')});
+$('clearDone').onclick=()=>{if(confirm('¿Eliminar del historial todas las compras realizadas?')){data.purchases=data.purchases.filter(x=>x.status!=='done');save();render()}};
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='respaldo-finanzas.json';a.click();URL.revokeObjectURL(a.href);toast('Respaldo preparado.')};
+$('importFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.purchases)||!Array.isArray(d.exceptions))throw Error();data={...initial,...d};save();render();toast('Respaldo importado.')}catch{toast('El archivo no tiene un respaldo válido.')}e.target.value=''};r.readAsText(f)});
+$('reset').onclick=()=>{if(confirm('Esto borrará todos los registros y presupuestos guardados en este dispositivo. ¿Continuar?')){data=structuredClone(initial);save();render();toast('Datos restablecidos.')}};
+document.querySelectorAll('.sim-tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.sim-tab').forEach(x=>{x.classList.toggle('active',x===b);x.classList.toggle('secondary',x===b);x.classList.toggle('ghost',x!==b)});document.querySelectorAll('.sim-panel').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.sim))}));
+$('hasDividend').addEventListener('change',()=>$('dividendFields').classList.toggle('hidden',$('hasDividend').value!=='yes'));
+$('savingsSimForm').addEventListener('submit',e=>{e.preventDefault();const p=Number($('simAmount').value),r=Number($('simRate').value)/100,m=Number($('simMonths').value);if(p<0||r<0||m<1)return;const total=p*Math.pow(1+r,m/12),gain=total-p;$('savingsResult').classList.remove('hidden');$('savingsResult').innerHTML='<div class="label">Valor estimado al finalizar</div><strong>'+money(total)+'</strong><div class="result-row"><span>Capital inicial</span><span>'+money(p)+'</span></div><div class="result-row"><span>Ganancia bruta estimada</span><span>'+money(gain)+'</span></div><div class="result-row"><span>Tasa efectiva anual ingresada</span><span>'+(r*100).toFixed(2)+'%</span></div>'});
+$('sharesSimForm').addEventListener('submit',e=>{e.preventDefault();const name=$('shareName').value.trim(),q=Number($('shareQty').value),p=Number($('sharePrice').value),buy=Number($('buyFee').value),future=$('futurePrice').value===''?p:Number($('futurePrice').value),sell=Number($('sellFee').value),yes=$('hasDividend').value==='yes',div=yes?Number($('dividendPerShare').value)*Number($('dividendPayments').value)*q:0;if(!name||q<1||p<0||future<0||buy<0||sell<0||div<0)return;const cost=q*p+buy,market=q*future,net=market+div-sell,result=net-cost;$('sharesResult').classList.remove('hidden');$('sharesResult').innerHTML='<div class="label">Resultado hipotético neto</div><strong class="'+(result>=0?'green':'amber')+'">'+money(result)+'</strong><div class="result-row"><span>Activo</span><span>'+name+'</span></div><div class="result-row"><span>Valor de compra + comisión</span><span>'+money(cost)+'</span></div><div class="result-row"><span>Valor futuro de las acciones</span><span>'+money(market)+'</span></div><div class="result-row"><span>Dividendos hipotéticos</span><span>'+money(div)+'</span></div><div class="result-row"><span>Comisión de venta</span><span>'+money(sell)+'</span></div><div class="result-row"><span>Valor final estimado</span><span>'+money(net)+'</span></div>'});
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});render();
 })();
-</script>
-</body>
-</html>
+</script></body></html>
